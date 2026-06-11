@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visual Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="app">
+    <nav class="nav" aria-label="Views">
+      <div class="nav-brand">
+        <div class="nav-brand-title">Index</div>
+        <div class="nav-brand-sub">City Index</div>
+      </div>
+      <div class="nav-items">
+        <button type="button" class="nav-item active" data-view="map"><span>Map</span></button>
+        <button type="button" class="nav-item" data-view="list"><span>City List</span></button>
+        <button type="button" class="nav-item" data-view="compare"><span>Compare</span></button>
+        <button type="button" class="nav-item" data-view="category"><span>Method and Privacy</span></button>
+      </div>
+      <p class="nav-disclaimer">Illustrative prototype data for design purposes only.</p>
+    </nav>
+
+    <main class="main">
+      <!-- Map view -->
+      <div id="view-map" class="view-panel active">
+        <div class="filter-bar">
+          <div class="filter-group">
+            <span class="filter-label">Select City</span>
+            <select id="city-select" class="select-input" aria-label="Select city"></select>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">Map Metric</span>
+            <select id="metric-select" class="select-input" aria-label="Map metric"></select>
+          </div>
+        </div>
+
+        <div class="map-zone">
+          <div class="map-band-legend">
+            <span class="filter-label">Score Range</span>
+            <div class="band-range-wrap">
+              <div class="band-scale-bar" aria-hidden="true"></div>
+              <div id="band-chips" class="band-chips"></div>
+            </div>
+            <p class="map-legend-hint">Size = population · Color = score of active metric</p>
+          </div>
+          <div id="map-svg-wrap"></div>
+          <div id="map-tooltip" class="map-tooltip hidden" role="tooltip">
+            <div class="map-tt-city" id="tt-city"></div>
+            <div class="map-tt-state" id="tt-state"></div>
+            <div class="map-tt-score" id="tt-score"></div>
+            <div class="map-tt-band band-pill" id="tt-band"></div>
+            <div class="map-tt-cats" id="tt-cats"></div>
+          </div>
+        </div>
+
+        <button type="button" class="details-card" id="details-card" aria-label="View full city profile">
+          <div class="details-card-left">
+            <div class="details-city" id="details-city">—</div>
+            <div class="details-state" id="details-state">—</div>
+          </div>
+          <div class="details-card-mid">
+            <div class="details-stat-card">
+              <span class="details-stat-label">Score</span>
+              <span class="details-stat-value" id="details-score">—</span>
+              <span class="band-pill" id="details-band">—</span>
+              <span id="details-yoy" class="details-stat-sub details-yoy"></span>
+            </div>
+            <div class="details-stat-card">
+              <span class="details-stat-label">LPR / sq mi</span>
+              <span class="details-stat-value" id="details-lpr-value">—</span>
+            </div>
+            <div class="details-stat-card">
+              <span class="details-stat-label">Rank</span>
+              <span class="details-stat-value" id="details-rank-value">—</span>
+              <span class="details-stat-sub" id="details-rank-sub">—</span>
+            </div>
+          </div>
+          <div class="details-card-right">
+            <div class="details-hint">Click for full city profile</div>
+            <div class="details-chevron" aria-hidden="true">→</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Compare view -->
+      <div id="view-compare" class="view-panel">
+        <div class="alt-view alt-view--compare">
+          <div class="alt-view-inner alt-view-inner--compare" id="compare-content"></div>
+        </div>
+      </div>
+
+      <!-- City List view -->
+      <div id="view-list" class="view-panel">
+        <div class="alt-view">
+          <div class="alt-view-inner" id="list-content"></div>
+        </div>
+      </div>
+
+      <!-- Category Breakdown view -->
+      <div id="view-category" class="view-panel">
+        <div class="alt-view">
+          <div class="alt-view-inner" id="category-content"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Detail modal (city-detail.html layout) -->
+  <div id="modal-backdrop" class="modal-backdrop" aria-hidden="true">
+    <div class="modal modal-detail" role="dialog" aria-modal="true" aria-labelledby="modal-city-name">
+      <nav class="modal-nav">
+        <span class="modal-nav-brand">City Profile</span>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close">← Back to map</button>
+      </nav>
+      <div id="modal-city-header" class="modal-city-header"></div>
+      <div id="modal-main" class="modal-main"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
